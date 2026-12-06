@@ -67,10 +67,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add CHANGELOG.md || true
+          if [ -f scripts/sync-version.js ]; then
+            node scripts/sync-version.js "${TAG}"
+          fi
+
+          git add CHANGELOG.md package.json package-lock.json src/manifests/chrome.json src/manifests/firefox.json src/manifests/opera.json src/popup.html || true
 
           if git diff --cached --quiet; then
-            echo "No CHANGELOG.md changes to commit"
+            echo "No release version or CHANGELOG.md changes to commit"
           else
             git commit -m "docs(changelog): update for ${TAG}"
           fi

@@ -129,6 +129,24 @@ function applyI18n() {
 	});
 }
 
+function syncPopupVersion() {
+	const versionEl = document.getElementById('appVersion');
+	if (!versionEl) {
+		return;
+	}
+
+	const runtime =
+		typeof browser !== 'undefined' && browser.runtime
+			? browser.runtime
+			: typeof chrome !== 'undefined' && chrome.runtime
+				? chrome.runtime
+				: null;
+	const manifestVersion = runtime?.getManifest?.()?.version;
+	if (manifestVersion) {
+		versionEl.textContent = `v${manifestVersion}`;
+	}
+}
+
 document.addEventListener('DOMContentLoaded', () => {
 	// Hide extension-only settings in Tauri
 	if (window.isTauri) {
@@ -156,6 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	// Apply translations as soon as the DOM is ready
 	applyI18n();
+	syncPopupVersion();
 	setupButtonTooltips();
 
 	const body = document.body;
@@ -3410,3 +3429,7 @@ function handleOrgInputBlurValidation(org) {
 		}
 	};
 })();
+
+if (typeof module !== 'undefined' && module.exports) {
+	module.exports = { syncPopupVersion };
+}

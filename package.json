@@ -1,6 +1,6 @@
 {
   "name": "scrum-helper",
-  "version": "2.1.4",
+  "version": "2.1.6",
   "description": "This extension simplifies writing development reports by auto-filling content based on your Git activity.",
   "repository": {
     "type": "git",
@@ -13,6 +13,7 @@
     "fix": "biome lint --write .",
     "check:write": "biome check --write .",
     "build": "node build.js",
+    "sync-version": "node scripts/sync-version.js",
     "tauri": "tauri",
     "test": "vitest run",
     "test:watch": "vitest"
